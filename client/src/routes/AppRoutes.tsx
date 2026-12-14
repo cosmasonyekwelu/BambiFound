@@ -1,20 +1,33 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { LandingPage } from '../pages/LandingPage';
-import { LoginPage } from '../pages/auth/LoginPage';
-import { RegisterPage } from '../pages/auth/RegisterPage';
-import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
-import { SetNewPasswordPage } from '../pages/auth/SetNewPasswordPage';
-import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage';
-import { OnboardingPage } from '../pages/OnboardingPage';
-import { DashboardPage } from '../pages/DashboardPage';
-import { DiscoverPage } from '../pages/DiscoverPage';
-import { MessagesPage } from '../pages/MessagesPage';
-import { PeerProfilePage } from '../pages/PeerProfilePage';
-import { ProfileEditPage } from '../pages/ProfileEditPage';
-import { VenturesPage } from '../pages/VenturesPage';
-import { MembershipPage } from '../pages/MembershipPage';
+
+// Everything except the landing page is code-split so the public landing chunk
+// stays small (no dashboard, onboarding, form or chart code on first load).
+const named = <T extends string>(loader: () => Promise<Record<T, React.ComponentType>>, name: T) =>
+  lazy(() => loader().then((m) => ({ default: m[name] })));
+
+const LoginPage = named(() => import('../pages/auth/LoginPage'), 'LoginPage');
+const RegisterPage = named(() => import('../pages/auth/RegisterPage'), 'RegisterPage');
+const ForgotPasswordPage = named(() => import('../pages/auth/ForgotPasswordPage'), 'ForgotPasswordPage');
+const SetNewPasswordPage = named(() => import('../pages/auth/SetNewPasswordPage'), 'SetNewPasswordPage');
+const VerifyEmailPage = named(() => import('../pages/auth/VerifyEmailPage'), 'VerifyEmailPage');
+const OnboardingPage = named(() => import('../pages/OnboardingPage'), 'OnboardingPage');
+const DashboardPage = named(() => import('../pages/DashboardPage'), 'DashboardPage');
+const DiscoverPage = named(() => import('../pages/DiscoverPage'), 'DiscoverPage');
+const MessagesPage = named(() => import('../pages/MessagesPage'), 'MessagesPage');
+const PeerProfilePage = named(() => import('../pages/PeerProfilePage'), 'PeerProfilePage');
+const ProfileEditPage = named(() => import('../pages/ProfileEditPage'), 'ProfileEditPage');
+const VenturesPage = named(() => import('../pages/VenturesPage'), 'VenturesPage');
+const MembershipPage = named(() => import('../pages/MembershipPage'), 'MembershipPage');
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-screen bg-paper flex items-center justify-center" role="status">
+    <span className="sr-only">Loading…</span>
+    <div className="w-6 h-6 rounded-full border-2 border-forest border-t-transparent animate-spin" aria-hidden="true"></div>
+  </div>
+);
 
 // Guard for routes requiring authentication
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -103,6 +116,7 @@ const AuthGuestRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 export const AppRoutes: React.FC = () => {
   return (
+    <Suspense fallback={<RouteFallback />}>
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route
@@ -190,5 +204,6 @@ export const AppRoutes: React.FC = () => {
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   );
 };

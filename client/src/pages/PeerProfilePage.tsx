@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import { Icon } from '../components/Icon';
 
 export const PeerProfilePage: React.FC = () => {
   const { id: profileId } = useParams<{ id: string }>();
@@ -84,7 +85,7 @@ export const PeerProfilePage: React.FC = () => {
               {user?.membershipTier || 'FREE'} TIER
             </Link>
             <Link to="/profile/edit" className="w-8 h-8 rounded-full bg-[#1e2e26] border border-[#2e4338] flex items-center justify-center text-[#82dbac]">
-              <span className="material-symbols-outlined text-sm">person</span>
+              <Icon name="person" className="text-sm" />
             </Link>
           </div>
         </div>
@@ -147,7 +148,7 @@ export const PeerProfilePage: React.FC = () => {
             {/* Why Matched Section */}
             <div className="bg-[#15231c] border border-[#293e32] rounded-2xl p-6">
               <h2 className="text-lg font-newsreader font-semibold text-[#82dbac] mb-3 flex items-center gap-2">
-                <span className="material-symbols-outlined text-base">psychology</span>
+                <Icon name="psychology" className="text-base" />
                 Why {name} is a high-conviction match for you
               </h2>
               <ul className="space-y-2 text-xs text-[#c1c8c2]">

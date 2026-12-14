@@ -3,11 +3,22 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// The landing page ("/") is prerendered to static HTML at build time
+// (scripts/prerender.mjs), so hydrate it instead of re-rendering from scratch.
+// Every other route is served the empty SPA shell and renders client-side.
+if (container.firstElementChild && window.location.pathname === '/') {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  container.textContent = '';
+  ReactDOM.createRoot(container).render(app);
+}
 
 // Register Service Worker for Progressive Web App (PWA) support
 if ('serviceWorker' in navigator) {

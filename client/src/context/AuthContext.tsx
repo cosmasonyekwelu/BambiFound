@@ -1,5 +1,29 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { api, setAccessToken } from '../lib/api';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+
+// The API client (axios + interceptors) is loaded on demand so it is not part of
+// the landing page's critical JS. Pages that need it import it directly.
+const loadApi = () => import('../lib/api');
+
+const SESSION_HINT_KEY = 'bf_has_session';
+
+const hasSessionHint = (): boolean => {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(SESSION_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const setSessionHint = (active: boolean): void => {
+  try {
+    if (typeof window === 'undefined') return;
+    if (active) window.localStorage.setItem(SESSION_HINT_KEY, '1');
+    else window.localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    // Ignore storage errors (e.g. restricted/private browsing).
+  }
+};
 
 export interface User {
   id: string;
@@ -30,39 +54,68 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const location = useLocation();
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [hasChecked, setHasChecked] = useState<boolean>(false);
+  const checkingRef = useRef<boolean>(false);
 
-  const initAuth = async () => {
-    try {
-      const res = await api.post('/auth/refresh');
-      setAccessToken(res.data.accessToken);
-      setUser(res.data.user);
-    } catch {
-      setAccessToken(null);
-      setUser(null);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  // On the public landing page ("/"), skip loading axios and hitting /auth/refresh
+  // for visitors who don't have a session hint. Any other route (/auth/*, /dashboard,
+  // /onboarding, etc.) always checks the refresh cookie immediately.
+  const shouldCheckAuth = !hasChecked && (location.pathname !== '/' || hasSessionHint());
 
   useEffect(() => {
-    initAuth();
-  }, []);
+    if (!shouldCheckAuth || checkingRef.current) return;
+    checkingRef.current = true;
+    let cancelled = false;
+
+    const run = async () => {
+      try {
+        const { api, setAccessToken } = await loadApi();
+        const res = await api.post('/auth/refresh');
+        if (cancelled) return;
+        setAccessToken(res.data.accessToken);
+        setUser(res.data.user);
+        setSessionHint(true);
+      } catch {
+        if (cancelled) return;
+        const mod = await loadApi().catch(() => null);
+        mod?.setAccessToken(null);
+        setUser(null);
+        setSessionHint(false);
+      } finally {
+        checkingRef.current = false;
+        if (!cancelled) setHasChecked(true);
+      }
+    };
+
+    void run();
+    return () => {
+      cancelled = true;
+      checkingRef.current = false;
+    };
+  }, [shouldCheckAuth]);
 
   const login = async (data: { email: string; password: string }) => {
+    const { api, setAccessToken } = await loadApi();
     const res = await api.post('/auth/login', data);
     setAccessToken(res.data.accessToken);
     setUser(res.data.user);
+    setSessionHint(true);
+    setHasChecked(true);
   };
 
   const register = async (data: { email: string; password: string; fullName?: string }) => {
+    const { api, setAccessToken } = await loadApi();
     const res = await api.post('/auth/register', data);
     setAccessToken(res.data.accessToken);
     setUser(res.data.user);
+    setSessionHint(true);
+    setHasChecked(true);
   };
 
   const logout = async () => {
+    const { api, setAccessToken } = await loadApi();
     try {
       await api.post('/auth/logout');
     } catch {
@@ -70,6 +123,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       setAccessToken(null);
       setUser(null);
+      setSessionHint(false);
+      setHasChecked(true);
     }
   };
 
@@ -78,6 +133,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const refreshUser = async () => {
+    const { api } = await loadApi();
     try {
       const res = await api.get('/auth/me');
       setUser(res.data);
@@ -91,7 +147,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         isAuthenticated: !!user,
-        isLoading,
+        isLoading: shouldCheckAuth,
         login,
         register,
         logout,

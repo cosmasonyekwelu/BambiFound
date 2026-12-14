@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
+import { Icon } from '../../components/Icon';
 
 export const VerifyEmailPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -39,7 +40,7 @@ export const VerifyEmailPage: React.FC = () => {
             {status === 'loading' && (
               <div className="space-y-space-md py-space-md">
                 <div className="w-12 h-12 rounded-full bg-surface-container-low text-primary mx-auto flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[24px] animate-spin">progress_activity</span>
+                  <Icon name="progress_activity" className="text-[24px] animate-spin" />
                 </div>
                 <div>
                   <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Verifying email</h1>
@@ -53,7 +54,7 @@ export const VerifyEmailPage: React.FC = () => {
             {status === 'success' && (
               <div className="space-y-space-md py-space-md">
                 <div className="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container mx-auto flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[28px]">task_alt</span>
+                  <Icon name="task_alt" className="text-[28px]" />
                 </div>
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint text-primary-container font-label-sm text-label-sm mb-3">
@@ -71,7 +72,7 @@ export const VerifyEmailPage: React.FC = () => {
                     className="w-full py-3 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-space-sm active:scale-[0.98]"
                   >
                     <span>Proceed to Founder Onboarding</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <Icon name="arrow_forward" className="text-[18px]" />
                   </Link>
                   <Link
                     to="/dashboard"
@@ -86,7 +87,7 @@ export const VerifyEmailPage: React.FC = () => {
             {status === 'error' && (
               <div className="space-y-space-md py-space-md">
                 <div className="w-12 h-12 rounded-full bg-error-container text-on-error-container mx-auto flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[28px]">link_off</span>
+                  <Icon name="link_off" className="text-[28px]" />
                 </div>
                 <div>
                   <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Verification Failed</h1>
@@ -100,7 +101,7 @@ export const VerifyEmailPage: React.FC = () => {
                     className="w-full py-3 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-space-sm active:scale-[0.98]"
                   >
                     <span>Return to Log In</span>
-                    <span className="material-symbols-outlined text-[18px]">west</span>
+                    <Icon name="west" className="text-[18px]" />
                   </Link>
                 </div>
               </div>

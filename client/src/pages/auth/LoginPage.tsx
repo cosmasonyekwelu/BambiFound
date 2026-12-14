@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { useAuth } from '../../context/AuthContext';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
+import { Icon } from '../../components/Icon';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -54,7 +55,7 @@ export const LoginPage: React.FC = () => {
         <div className="relative w-full max-w-[460px] mx-auto flex flex-col items-center">
           {/* Contextual Reassurance Pill */}
           <div className="mb-space-lg flex items-center gap-space-xs bg-surface-container-low px-space-md py-1.5 rounded-full shadow-sm max-w-full border border-outline-variant/30">
-            <span className="material-symbols-outlined text-[16px] text-secondary shrink-0">domain_verification</span>
+            <Icon name="domain_verification" className="text-[16px] text-secondary shrink-0" />
             <p className="font-body-sm text-body-sm text-on-surface-variant truncate">
               Looking for your startup listing? <span className="text-on-surface font-medium">Use your team email.</span>
             </p>
@@ -65,7 +66,7 @@ export const LoginPage: React.FC = () => {
             {/* Header Segment */}
             <div className="text-center mb-space-lg">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low mb-space-sm text-primary">
-                <span className="material-symbols-outlined text-[20px]">hub</span>
+                <Icon name="hub" className="text-[20px]" />
               </div>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Welcome back</h1>
               <p className="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
@@ -101,7 +102,7 @@ export const LoginPage: React.FC = () => {
             {/* API Error Notification */}
             {apiError && (
               <div className="p-space-sm mb-space-md rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">error</span>
+                <Icon name="error" className="text-[18px]" />
                 <span>{apiError}</span>
               </div>
             )}
@@ -121,7 +122,7 @@ export const LoginPage: React.FC = () => {
                     placeholder="you@example.com"
                     className="w-full h-11 px-3.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg outline-none placeholder:text-outline/60 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#14281D] transition-all"
                   />
-                  <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]">mail</span>
+                  <Icon name="mail" className="absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]" />
                 </div>
                 {errors.email && (
                   <p className="font-body-sm text-body-sm text-error mt-1">{errors.email.message}</p>
@@ -151,9 +152,7 @@ export const LoginPage: React.FC = () => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1 rounded transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                   </button>
                 </div>
                 {errors.password && (
@@ -177,7 +176,7 @@ export const LoginPage: React.FC = () => {
                   className="w-full h-12 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-150 flex items-center justify-center gap-space-sm active:scale-[0.98] disabled:opacity-50"
                 >
                   <span>{isSubmitting ? 'Logging In...' : 'Log In'}</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-[18px]" />
                 </button>
               </div>
             </form>
@@ -196,12 +195,12 @@ export const LoginPage: React.FC = () => {
           {/* Trust Signatures */}
           <div className="mt-space-lg flex items-center justify-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm">
             <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+              <Icon name="verified_user" className="text-[15px] text-secondary" />
               <span>End-to-end encrypted</span>
             </div>
             <span className="text-outline-variant font-thin">•</span>
             <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[15px] text-secondary">shield_lock</span>
+              <Icon name="shield_lock" className="text-[15px] text-secondary" />
               <span>SOC2 Compliant</span>
             </div>
           </div>

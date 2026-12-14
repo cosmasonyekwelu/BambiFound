@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Icon } from '../components/Icon';
 
 export const OnboardingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -319,16 +320,14 @@ export const OnboardingPage: React.FC = () => {
                               isSelected ? 'bg-surface-container-lowest/15 text-secondary-fixed' : 'bg-surface-container-high text-on-surface-variant'
                             }`}
                           >
-                            <span className="material-symbols-outlined text-[22px]">{card.icon}</span>
+                            <Icon name={card.icon} className="text-[22px]" />
                           </div>
                           <div
                             className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${
                               isSelected ? 'bg-secondary-fixed text-on-secondary-fixed' : 'bg-surface-container-highest text-surface-container-lowest'
                             }`}
                           >
-                            <span className={`material-symbols-outlined text-[16px] ${isSelected ? 'opacity-100' : 'opacity-0'}`}>
-                              check
-                            </span>
+                            <Icon name="check" className={`text-[16px] ${isSelected ? 'opacity-100' : 'opacity-0'}`} />
                           </div>
                         </div>
                         <div className="mt-space-md">
@@ -372,7 +371,7 @@ export const OnboardingPage: React.FC = () => {
                     className="w-full sm:w-auto px-space-xl py-space-md rounded-full bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all duration-200 shadow-md flex items-center justify-center gap-space-sm disabled:opacity-50"
                   >
                     <span>Continue to Skills & Strengths</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <Icon name="arrow_forward" className="text-[18px]" />
                   </button>
                 </div>
               </div>
@@ -393,9 +392,7 @@ export const OnboardingPage: React.FC = () => {
                   </div>
                   <div className="mt-space-lg pt-space-md relative">
                     <div className="relative flex items-center">
-                      <span className="material-symbols-outlined absolute left-space-md text-outline pointer-events-none text-[20px]">
-                        search
-                      </span>
+                      <Icon name="search" className="absolute left-space-md text-outline pointer-events-none text-[20px]" />
                       <input
                         type="text"
                         value={skillSearch}
@@ -414,7 +411,7 @@ export const OnboardingPage: React.FC = () => {
                     <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
                       <div className="flex items-center justify-between pb-space-sm mb-space-md">
                         <div className="flex items-center gap-space-sm">
-                          <span className="material-symbols-outlined text-secondary text-[20px]">terminal</span>
+                          <Icon name="terminal" className="text-secondary text-[20px]" />
                           <h2 className="font-headline-sm text-headline-sm text-primary">Engineering & Architecture</h2>
                         </div>
                       </div>
@@ -441,9 +438,7 @@ export const OnboardingPage: React.FC = () => {
                               }`}
                             >
                               <span>{skill}</span>
-                              <span className="material-symbols-outlined text-[16px]">
-                                {isSel ? 'check' : 'add'}
-                              </span>
+                              <Icon name={isSel ? 'check' : 'add'} className="text-[16px]" />
                             </button>
                           );
                         })}
@@ -454,7 +449,7 @@ export const OnboardingPage: React.FC = () => {
                     <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
                       <div className="flex items-center justify-between pb-space-sm mb-space-md">
                         <div className="flex items-center gap-space-sm">
-                          <span className="material-symbols-outlined text-secondary text-[20px]">draw</span>
+                          <Icon name="draw" className="text-secondary text-[20px]" />
                           <h2 className="font-headline-sm text-headline-sm text-primary">Product & Design</h2>
                         </div>
                       </div>
@@ -480,9 +475,7 @@ export const OnboardingPage: React.FC = () => {
                               }`}
                             >
                               <span>{skill}</span>
-                              <span className="material-symbols-outlined text-[16px]">
-                                {isSel ? 'check' : 'add'}
-                              </span>
+                              <Icon name={isSel ? 'check' : 'add'} className="text-[16px]" />
                             </button>
                           );
                         })}
@@ -493,7 +486,7 @@ export const OnboardingPage: React.FC = () => {
                     <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
                       <div className="flex items-center justify-between pb-space-sm mb-space-md">
                         <div className="flex items-center gap-space-sm">
-                          <span className="material-symbols-outlined text-secondary text-[20px]">rocket_launch</span>
+                          <Icon name="rocket_launch" className="text-secondary text-[20px]" />
                           <h2 className="font-headline-sm text-headline-sm text-primary">Growth & Operations</h2>
                         </div>
                       </div>
@@ -519,9 +512,7 @@ export const OnboardingPage: React.FC = () => {
                               }`}
                             >
                               <span>{skill}</span>
-                              <span className="material-symbols-outlined text-[16px]">
-                                {isSel ? 'check' : 'add'}
-                              </span>
+                              <Icon name={isSel ? 'check' : 'add'} className="text-[16px]" />
                             </button>
                           );
                         })}
@@ -531,7 +522,7 @@ export const OnboardingPage: React.FC = () => {
                     {/* Custom Skill Input */}
                     <div className="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm shadow-sm">
                       <div className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md shrink-0">
-                        <span className="material-symbols-outlined text-[18px] text-secondary">add_circle</span>
+                        <Icon name="add_circle" className="text-[18px] text-secondary" />
                         <span>Missing a vector?</span>
                       </div>
                       <div className="flex-grow flex items-center bg-surface-container-lowest rounded-full px-space-md py-1.5 shadow-sm">
@@ -548,7 +539,7 @@ export const OnboardingPage: React.FC = () => {
                           onClick={addCustomSkill}
                           className="text-secondary hover:text-primary transition-colors p-1"
                         >
-                          <span className="material-symbols-outlined text-[18px]">subdirectory_arrow_left</span>
+                          <Icon name="subdirectory_arrow_left" className="text-[18px]" />
                         </button>
                       </div>
                     </div>
@@ -612,7 +603,7 @@ export const OnboardingPage: React.FC = () => {
                       onClick={handlePrevStep}
                       className="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm"
                     >
-                      <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                      <Icon name="arrow_back" className="text-[18px]" />
                       <span>Back to Intent</span>
                     </button>
                     <div className="flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md">
@@ -636,7 +627,7 @@ export const OnboardingPage: React.FC = () => {
                       className="w-full sm:w-auto px-space-xl py-space-sm rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-md flex items-center justify-center gap-space-xs disabled:opacity-50"
                     >
                       <span>Continue to Experience</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <Icon name="arrow_forward" className="text-[18px]" />
                     </button>
                   </div>
                 </div>
@@ -649,7 +640,7 @@ export const OnboardingPage: React.FC = () => {
                 {/* Header */}
                 <header className="flex flex-col">
                   <div className="inline-flex items-center gap-space-xs self-start px-space-md py-space-xs rounded-full bg-surface-container-high text-primary-container font-label-sm text-label-sm shadow-sm mb-space-md">
-                    <span className="material-symbols-outlined text-[15px] text-secondary">explore</span>
+                    <Icon name="explore" className="text-[15px] text-secondary" />
                     <span>Step 03 · Background & Desired Alignment</span>
                   </div>
                   <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">
@@ -691,7 +682,7 @@ export const OnboardingPage: React.FC = () => {
                                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${
                                   isSel ? 'bg-primary-container text-on-primary' : 'bg-surface-container text-on-surface-variant'
                                 }`}>
-                                  <span className="material-symbols-outlined text-[20px]">{tier.icon}</span>
+                                  <Icon name={tier.icon} className="text-[20px]" />
                                 </div>
                                 <div>
                                   <h3 className="font-headline-sm text-headline-sm text-on-surface">{tier.title}</h3>
@@ -701,9 +692,7 @@ export const OnboardingPage: React.FC = () => {
                               <div className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
                                 isSel ? 'bg-primary-container' : 'bg-surface-container-high'
                               }`}>
-                                <span className={`material-symbols-outlined text-on-primary text-[15px] ${isSel ? 'opacity-100' : 'opacity-0'}`}>
-                                  check
-                                </span>
+                                <Icon name="check" className={`text-on-primary text-[15px] ${isSel ? 'opacity-100' : 'opacity-0'}`} />
                               </div>
                             </div>
                             <p className="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">{tier.desc}</p>
@@ -739,9 +728,7 @@ export const OnboardingPage: React.FC = () => {
                               isSel ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest'
                             }`}
                           >
-                            <span className="material-symbols-outlined text-[16px]">
-                              {isSel ? 'check_circle' : 'add'}
-                            </span>
+                            <Icon name={isSel ? 'check_circle' : 'add'} className="text-[16px]" />
                             <span>{pill}</span>
                           </button>
                         );
@@ -752,7 +739,7 @@ export const OnboardingPage: React.FC = () => {
                     <div className="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm mt-space-xs">
                       <div className="flex items-center justify-between">
                         <label className="font-label-md text-label-md text-primary flex items-center gap-space-xs" htmlFor="founder-pitch">
-                          <span className="material-symbols-outlined text-[18px] text-on-tertiary-container">edit_note</span>
+                          <Icon name="edit_note" className="text-[18px] text-on-tertiary-container" />
                           What makes a collaboration an instant “yes”?
                         </label>
                         <span className="font-label-sm text-label-sm text-on-surface-variant font-mono">
@@ -830,7 +817,7 @@ export const OnboardingPage: React.FC = () => {
                                   isSel ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
                                 }`}
                               >
-                                <span className="material-symbols-outlined text-[15px]">location_on</span>
+                                <Icon name="location_on" className="text-[15px]" />
                                 <span>{hub}</span>
                               </button>
                             );
@@ -848,7 +835,7 @@ export const OnboardingPage: React.FC = () => {
                     onClick={handlePrevStep}
                     className="inline-flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm"
                   >
-                    <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                    <Icon name="arrow_back" className="text-[18px]" />
                     <span>Back to Skills</span>
                   </button>
 
@@ -867,7 +854,7 @@ export const OnboardingPage: React.FC = () => {
                       className="inline-flex items-center gap-space-xs px-space-xl py-space-xs rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-md transition-all"
                     >
                       <span>Continue to Profile Summary</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <Icon name="arrow_forward" className="text-[18px]" />
                     </button>
                   </div>
                 </nav>
@@ -880,7 +867,7 @@ export const OnboardingPage: React.FC = () => {
                 {/* Header */}
                 <div className="flex flex-col gap-space-sm">
                   <div className="inline-flex items-center gap-space-xs self-start px-space-md py-space-xs rounded-full bg-surface-container-low text-secondary font-label-md text-label-md shadow-sm">
-                    <span className="material-symbols-outlined text-[16px] text-secondary">auto_awesome</span>
+                    <Icon name="auto_awesome" className="text-[16px] text-secondary" />
                     <span>Step 04 · Intelligent Synergy Profile</span>
                   </div>
                   <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">
@@ -914,7 +901,7 @@ export const OnboardingPage: React.FC = () => {
                             {user?.email}
                           </p>
                           <div className="flex items-center gap-space-xs mt-0.5 text-outline font-body-sm text-body-sm">
-                            <span className="material-symbols-outlined text-[16px]">location_on</span>
+                            <Icon name="location_on" className="text-[16px]" />
                             <span>{preferredHubs.join(', ')}</span>
                           </div>
                         </div>
@@ -925,7 +912,7 @@ export const OnboardingPage: React.FC = () => {
                         onClick={() => setStep(1)}
                         className="self-start md:self-center inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm"
                       >
-                        <span className="material-symbols-outlined text-[16px]">tune</span>
+                        <Icon name="tune" className="text-[16px]" />
                         <span>Edit Parameters</span>
                       </button>
                     </div>
@@ -948,11 +935,11 @@ export const OnboardingPage: React.FC = () => {
                         <div>
                           <div className="flex items-center justify-between mb-space-md">
                             <div className="flex items-center gap-space-xs text-primary font-label-md text-label-md">
-                              <span className="material-symbols-outlined text-secondary text-[18px]">rocket_launch</span>
+                              <Icon name="rocket_launch" className="text-secondary text-[18px]" />
                               <span>Active Intents</span>
                             </div>
                             <button type="button" onClick={() => setStep(1)} className="text-on-surface-variant hover:text-primary">
-                              <span className="material-symbols-outlined text-[16px]">edit</span>
+                              <Icon name="edit" className="text-[16px]" />
                             </button>
                           </div>
                           <div className="flex flex-wrap gap-space-xs">
@@ -970,11 +957,11 @@ export const OnboardingPage: React.FC = () => {
                         <div>
                           <div className="flex items-center justify-between mb-space-md">
                             <div className="flex items-center gap-space-xs text-primary font-label-md text-label-md">
-                              <span className="material-symbols-outlined text-secondary text-[18px]">hub</span>
+                              <Icon name="hub" className="text-secondary text-[18px]" />
                               <span>Core Strengths</span>
                             </div>
                             <button type="button" onClick={() => setStep(2)} className="text-on-surface-variant hover:text-primary">
-                              <span className="material-symbols-outlined text-[16px]">edit</span>
+                              <Icon name="edit" className="text-[16px]" />
                             </button>
                           </div>
                           <div className="flex flex-wrap gap-space-xs">
@@ -992,11 +979,11 @@ export const OnboardingPage: React.FC = () => {
                         <div>
                           <div className="flex items-center justify-between mb-space-md">
                             <div className="flex items-center gap-space-xs text-primary font-label-md text-label-md">
-                              <span className="material-symbols-outlined text-secondary text-[18px]">handshake</span>
+                              <Icon name="handshake" className="text-secondary text-[18px]" />
                               <span>Working Style</span>
                             </div>
                             <button type="button" onClick={() => setStep(3)} className="text-on-surface-variant hover:text-primary">
-                              <span className="material-symbols-outlined text-[16px]">edit</span>
+                              <Icon name="edit" className="text-[16px]" />
                             </button>
                           </div>
                           <div className="flex flex-wrap gap-space-xs">
@@ -1016,7 +1003,7 @@ export const OnboardingPage: React.FC = () => {
                   <div className="bg-surface-container-lowest rounded-xl shadow-md p-space-lg sm:p-space-xl flex flex-col gap-space-lg">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-space-xs">
-                        <span className="material-symbols-outlined text-secondary text-[22px]">radar</span>
+                        <Icon name="radar" className="text-secondary text-[22px]" />
                         <h2 className="font-headline-sm text-headline-sm text-primary">Curated Alignment Signals</h2>
                       </div>
                       <span className="font-label-sm text-label-sm text-secondary bg-secondary-container/50 px-space-md py-space-xs rounded-full">
@@ -1051,7 +1038,7 @@ export const OnboardingPage: React.FC = () => {
                     onClick={handlePrevStep}
                     className="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md"
                   >
-                    <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                    <Icon name="arrow_back" className="text-[18px]" />
                     <span>Back to Experience</span>
                   </button>
 
@@ -1070,7 +1057,7 @@ export const OnboardingPage: React.FC = () => {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-xl py-space-sm rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-md transition-all disabled:opacity-50"
                     >
                       <span>Enter BambiFound Ecosystem</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <Icon name="arrow_forward" className="text-[18px]" />
                     </button>
                   </div>
                 </div>
@@ -1087,7 +1074,7 @@ export const OnboardingPage: React.FC = () => {
           <div className="bg-surface-container-lowest rounded-2xl max-w-md w-full p-space-xl shadow-xl space-y-space-md border border-outline-variant/40">
             <div className="flex items-center gap-space-sm">
               <div className="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]">exit_to_app</span>
+                <Icon name="exit_to_app" className="text-[20px]" />
               </div>
               <h3 className="font-headline-md text-headline-md text-primary">Skip onboarding for now?</h3>
             </div>

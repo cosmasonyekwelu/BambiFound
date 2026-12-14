@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import { Icon } from '../components/Icon';
 
 export const DashboardPage: React.FC = () => {
   const { user, logout } = useAuth();
@@ -112,7 +113,7 @@ export const DashboardPage: React.FC = () => {
         {user && user.onboardingSkipped && !user.onboardingCompleted && (
           <div className="bg-[#1c2a22] border border-[#334d3f] rounded-2xl p-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-[#82dbac]">info</span>
+              <Icon name="info" className="text-[#82dbac]" />
               <div>
                 <h4 className="text-sm font-semibold text-[#f0f2ee]">Onboarding Skipped</h4>
                 <p className="text-xs text-[#a1aca4]">Complete your builder profile to unlock personalized 95%+ vector match accuracy.</p>
@@ -162,7 +163,7 @@ export const DashboardPage: React.FC = () => {
         {introSentToast && (
           <div className="mb-6 p-4 bg-[#1b3326] border border-[#2d523e] rounded-xl text-xs text-[#82dbac] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-sm">check_circle</span>
+              <Icon name="check_circle" className="text-sm" />
               <span>Intro request successfully sent to <strong>{selectedBuilder?.name}</strong>!</span>
             </div>
             <button onClick={() => setIntroSentToast(false)} className="text-[#a1aca4] hover:text-[#e1e3df]">✕</button>

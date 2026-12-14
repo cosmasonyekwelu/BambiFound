@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { api } from '../../lib/api';
+import { Icon } from '../../components/Icon';
 
 const setNewPasswordSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
@@ -67,7 +68,7 @@ export const SetNewPasswordPage: React.FC = () => {
           <div className="w-full bg-surface-container-lowest rounded-xl p-space-lg sm:p-space-xl shadow-[0_12px_28px_-6px_rgba(20,40,29,0.06),0_2px_6px_rgba(20,40,29,0.02)] border border-outline-variant/40">
             <div className="text-center mb-space-lg">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low mb-space-sm text-primary">
-                <span className="material-symbols-outlined text-[20px]">key</span>
+                <Icon name="key" className="text-[20px]" />
               </div>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Set new password</h1>
               <p className="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
@@ -77,7 +78,7 @@ export const SetNewPasswordPage: React.FC = () => {
 
             {apiError && (
               <div className="p-3 mb-4 rounded-lg bg-red-900/20 text-red-200 border border-red-800/40 font-body-sm text-xs flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">error</span>
+                <Icon name="error" className="text-[18px]" />
                 <span>{apiError}</span>
               </div>
             )}
@@ -109,9 +110,7 @@ export const SetNewPasswordPage: React.FC = () => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1 rounded transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                   </button>
                 </div>
                 {errors.password && (
@@ -144,7 +143,7 @@ export const SetNewPasswordPage: React.FC = () => {
                   className="w-full h-12 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-150 flex items-center justify-center gap-space-sm active:scale-[0.98] disabled:opacity-50"
                 >
                   <span>{isSubmitting ? 'Updating Password...' : 'Reset Password'}</span>
-                  <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                  <Icon name="check_circle" className="text-[18px]" />
                 </button>
               </div>
             </form>

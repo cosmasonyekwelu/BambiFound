@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import { Icon } from '../components/Icon';
 
 export const VenturesPage: React.FC = () => {
   const { user } = useAuth();
@@ -98,7 +99,7 @@ export const VenturesPage: React.FC = () => {
               {user?.membershipTier || 'FREE'} TIER
             </Link>
             <Link to="/profile/edit" className="w-8 h-8 rounded-full bg-[#1e2e26] border border-[#2e4338] flex items-center justify-center text-[#82dbac]">
-              <span className="material-symbols-outlined text-sm">person</span>
+              <Icon name="person" className="text-sm" />
             </Link>
           </div>
         </div>

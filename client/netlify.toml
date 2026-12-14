@@ -2,7 +2,19 @@
   command = "VITE_API_URL=https://bambifound.onrender.com npm run build"
   publish = "dist"
 
+# "/" is served by the prerendered dist/index.html (static file wins over this rule).
+# Every other client route falls back to the empty SPA shell.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

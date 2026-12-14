@@ -56,6 +56,20 @@ export default {
         "secondary-container": "#b9ebc9",
         "on-tertiary-fixed": "#360f00",
         "sage-tint": "#e8f0eb",
+        // Landing / shared chrome palette (warm paper + forest)
+        "paper": "#F9F9F6",
+        "paper-2": "#F1F1EC",
+        "paper-raised": "#FDFDFB",
+        "ink": "#1D211E",
+        "ink-2": "#454C47",
+        "ink-3": "#656B66",
+        "rule": "#E2E2DA",
+        "rule-strong": "#C6C8BE",
+        "forest": "#1E3A2B",
+        "forest-deep": "#14281D",
+        "sage": "#E8EEE7",
+        "sage-2": "#D3DFD4",
+        "terracotta": "#C25E00",
         "tertiary-accent": "#c86d44"
       },
       borderRadius: {
@@ -79,19 +93,22 @@ export default {
         "margin": "2rem"
       },
       fontFamily: {
-        "newsreader": ["Newsreader", "serif"],
-        "plus-jakarta": ["Plus Jakarta Sans", "sans-serif"],
-        "display-lg": ["Newsreader", "serif"],
-        "display-lg-mobile": ["Newsreader", "serif"],
-        "headline-lg": ["Newsreader", "serif"],
-        "headline-lg-mobile": ["Newsreader", "serif"],
-        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-        "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
-        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "body-md": ["Plus Jakarta Sans", "sans-serif"],
-        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
-        "label-md": ["Plus Jakarta Sans", "sans-serif"],
-        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+        // Self-hosted (see src/index.css). Fallback faces are metric-adjusted to avoid layout shift.
+        "sans": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "ui-sans-serif", "system-ui", "sans-serif"],
+        "display": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "newsreader": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "plus-jakarta": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "ui-sans-serif", "system-ui", "sans-serif"],
+        "display-lg": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "display-lg-mobile": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "headline-lg": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "headline-lg-mobile": ["Newsreader", "Newsreader Fallback", "Georgia", "serif"],
+        "headline-md": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "headline-sm": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "sans-serif"]
       },
       fontSize: {
         "display-lg": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "400" }],

@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { api } from '../../lib/api';
+import { Icon } from '../../components/Icon';
 
 const forgotPasswordSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -49,7 +50,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <div className="w-full bg-surface-container-lowest rounded-xl p-space-lg sm:p-space-xl shadow-[0_12px_28px_-6px_rgba(20,40,29,0.06),0_2px_6px_rgba(20,40,29,0.02)] border border-outline-variant/40">
             <div className="text-center mb-space-lg">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low mb-space-sm text-primary">
-                <span className="material-symbols-outlined text-[20px]">lock_reset</span>
+                <Icon name="lock_reset" className="text-[20px]" />
               </div>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Reset password</h1>
               <p className="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
@@ -59,7 +60,7 @@ export const ForgotPasswordPage: React.FC = () => {
 
             {errorMessage && (
               <div className="p-3 mb-4 rounded-lg bg-red-900/20 text-red-200 border border-red-800/40 font-body-sm text-xs flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">error</span>
+                <Icon name="error" className="text-[18px]" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -67,7 +68,7 @@ export const ForgotPasswordPage: React.FC = () => {
             {isSubmitted ? (
               <div className="text-center space-y-space-md py-space-md">
                 <div className="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container mx-auto flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[24px]">mark_email_read</span>
+                  <Icon name="mark_email_read" className="text-[24px]" />
                 </div>
                 <div>
                   <h3 className="font-headline-sm text-headline-sm text-primary">Check your email</h3>
@@ -79,7 +80,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   to="/auth/login"
                   className="w-full py-3 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[18px]">west</span>
+                  <Icon name="west" className="text-[18px]" />
                   Return to Log In
                 </Link>
               </div>
@@ -97,7 +98,7 @@ export const ForgotPasswordPage: React.FC = () => {
                       placeholder="you@example.com"
                       className="w-full h-11 px-3.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg outline-none placeholder:text-outline/60 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#14281D] transition-all"
                     />
-                    <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]">mail</span>
+                    <Icon name="mail" className="absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]" />
                   </div>
                   {errors.email && (
                     <p className="font-body-sm text-body-sm text-error mt-1">{errors.email.message}</p>
@@ -111,13 +112,13 @@ export const ForgotPasswordPage: React.FC = () => {
                     className="w-full h-12 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-150 flex items-center justify-center gap-space-sm active:scale-[0.98] disabled:opacity-50"
                   >
                     <span>{isSubmitting ? 'Sending Instructions...' : 'Send Reset Instructions'}</span>
-                    <span className="material-symbols-outlined text-[18px]">send</span>
+                    <Icon name="send" className="text-[18px]" />
                   </button>
                 </div>
 
                 <div className="text-center pt-2">
                   <Link to="/auth/login" className="font-label-md text-label-md text-secondary hover:text-primary transition-colors inline-flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px]">west</span>
+                    <Icon name="west" className="text-[16px]" />
                     Back to Log In
                   </Link>
                 </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import { Icon } from '../components/Icon';
 
 export const MembershipPage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -101,7 +102,7 @@ export const MembershipPage: React.FC = () => {
               {currentTier} Tier
             </Link>
             <Link to="/profile/edit" className="w-8 h-8 rounded-full bg-[#1e2e26] border border-[#2e4338] flex items-center justify-center text-[#82dbac] hover:bg-[#25392f] transition-colors">
-              <span className="material-symbols-outlined text-sm">person</span>
+              <Icon name="person" className="text-sm" />
             </Link>
           </div>
         </div>
@@ -138,7 +139,7 @@ export const MembershipPage: React.FC = () => {
         <div className="bg-[#15221c] border border-[#2a3d33] rounded-2xl p-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1d3026] text-[#82dbac] text-xs font-semibold mb-2">
-              <span className="material-symbols-outlined text-sm">verified</span>
+              <Icon name="verified" className="text-sm" />
               ACTIVE SUBSCRIPTION
             </div>
             <h2 className="text-xl font-semibold text-[#f0f2ee]">
@@ -197,19 +198,19 @@ export const MembershipPage: React.FC = () => {
               </p>
               <ul className="space-y-3 text-xs text-[#c1c8c2]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Public Builder Profile
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Standard Vector Match Score
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   2 Monthly Intro Requests
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Public Venture Directory Access
                 </li>
               </ul>
@@ -245,23 +246,23 @@ export const MembershipPage: React.FC = () => {
               </p>
               <ul className="space-y-3 text-xs text-[#e1e3df]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#82dbac]" />
                   Priority Vector Matching Engine
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#82dbac]" />
                   Unlimited Intro Requests
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#82dbac]" />
                   Verified Builder Pedigree Badge
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#82dbac]" />
                   Direct Messaging & Intros Access
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#82dbac]" />
                   Up to 3 Venture Listings
                 </li>
               </ul>
@@ -295,23 +296,23 @@ export const MembershipPage: React.FC = () => {
               </p>
               <ul className="space-y-3 text-xs text-[#c1c8c2]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Everything in Plus Tier
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Dedicated AI Matching Concierge
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Unlimited Venture Spin-Out Listings
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Priority Match Directory Spotlighting
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#82dbac]">check</span>
+                  <Icon name="check" className="text-sm text-[#82dbac]" />
                   Custom Conviction Analytics
                 </li>
               </ul>
@@ -332,7 +333,7 @@ export const MembershipPage: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-[#0c1511]/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-[#15221c] border border-[#2a3d33] rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-[#1e3328] border border-[#2e4d3c] flex items-center justify-center mx-auto mb-4 text-[#82dbac]">
-              <span className="material-symbols-outlined text-3xl">check_circle</span>
+              <Icon name="check_circle" className="text-3xl" />
             </div>
             <h3 className="text-2xl font-newsreader font-semibold text-[#f0f2ee] mb-2">
               Payment Successful!

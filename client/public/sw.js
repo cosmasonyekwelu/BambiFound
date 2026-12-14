@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bambifound-pwa-v1';
+const CACHE_NAME = 'bambifound-pwa-v2';
 
 // Static core assets to pre-cache on SW install
 const PRECACHE_ASSETS = [
@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/api') ||
     request.method !== 'GET' ||
     request.headers.has('Authorization') ||
-    url.origin !== self.location.origin && !url.hostname.includes('fonts')
+    url.origin !== self.location.origin
   ) {
     return; // Allow standard network fetch without SW interception
   }

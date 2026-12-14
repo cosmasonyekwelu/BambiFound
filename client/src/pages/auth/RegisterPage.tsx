@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { useAuth } from '../../context/AuthContext';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
+import { Icon } from '../../components/Icon';
 
 const registerSchema = z.object({
   fullName: z.string().min(2, 'Full name is required'),
@@ -80,7 +81,7 @@ export const RegisterPage: React.FC = () => {
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">terminal</span>
+              <Icon name="terminal" className="text-[18px]" />
               Builder / Talent
             </button>
             <button
@@ -92,7 +93,7 @@ export const RegisterPage: React.FC = () => {
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
+              <Icon name="rocket_launch" className="text-[18px]" />
               Startup Founder
             </button>
           </div>
@@ -102,7 +103,7 @@ export const RegisterPage: React.FC = () => {
             {/* Header */}
             <div className="text-center mb-space-lg">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low mb-space-sm text-primary">
-                <span className="material-symbols-outlined text-[20px]">person_add</span>
+                <Icon name="person_add" className="text-[20px]" />
               </div>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">Create your account</h1>
               <p className="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
@@ -140,7 +141,7 @@ export const RegisterPage: React.FC = () => {
             {/* API Error Notification */}
             {apiError && (
               <div className="p-space-sm mb-space-md rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">error</span>
+                <Icon name="error" className="text-[18px]" />
                 <span>{apiError}</span>
               </div>
             )}
@@ -160,7 +161,7 @@ export const RegisterPage: React.FC = () => {
                     placeholder="Ada Peter-Edochie"
                     className="w-full h-11 px-3.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg outline-none placeholder:text-outline/60 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#14281D] transition-all"
                   />
-                  <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]">badge</span>
+                  <Icon name="badge" className="absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]" />
                 </div>
                 {errors.fullName && (
                   <p className="font-body-sm text-body-sm text-error mt-1">{errors.fullName.message}</p>
@@ -180,7 +181,7 @@ export const RegisterPage: React.FC = () => {
                     placeholder="ada@example.com"
                     className="w-full h-11 px-3.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg outline-none placeholder:text-outline/60 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#14281D] transition-all"
                   />
-                  <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]">mail</span>
+                  <Icon name="mail" className="absolute right-3 top-1/2 -translate-y-1/2 text-outline/50 pointer-events-none text-[18px]" />
                 </div>
                 {errors.email && (
                   <p className="font-body-sm text-body-sm text-error mt-1">{errors.email.message}</p>
@@ -207,9 +208,7 @@ export const RegisterPage: React.FC = () => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1 rounded transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                   </button>
                 </div>
                 {/* Strength Meter Bar */}
@@ -250,7 +249,7 @@ export const RegisterPage: React.FC = () => {
                   className="w-full h-12 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-150 flex items-center justify-center gap-space-sm active:scale-[0.98] disabled:opacity-50"
                 >
                   <span>{isSubmitting ? 'Creating Account...' : 'Create Free Account'}</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-[18px]" />
                 </button>
               </div>
             </form>
