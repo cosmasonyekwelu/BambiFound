@@ -252,6 +252,18 @@ export const RegisterPage: React.FC = () => {
                   <Icon name="arrow_forward" className="text-[18px]" />
                 </button>
               </div>
+
+              <p className="text-center font-body-sm text-body-sm text-on-surface-variant">
+                By creating an account, you agree to our{' '}
+                <Link to="/terms" className="text-on-surface underline decoration-outline underline-offset-4 hover:text-secondary">
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy" className="text-on-surface underline decoration-outline underline-offset-4 hover:text-secondary">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </form>
 
             {/* Prompt to Log In */}

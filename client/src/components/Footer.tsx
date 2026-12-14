@@ -24,12 +24,11 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: 'Company',
-    // TODO: point these at real pages once About / Contact / legal pages exist.
     links: [
       { label: 'About', href: '#' },
       { label: 'Contact', href: '#' },
-      { label: 'Privacy', href: '#' },
-      { label: 'Terms', href: '#' },
+      { label: 'Privacy', href: '/privacy', route: true },
+      { label: 'Terms', href: '/terms', route: true },
     ],
   },
 ];

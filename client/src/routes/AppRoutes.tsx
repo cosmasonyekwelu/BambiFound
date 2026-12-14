@@ -21,6 +21,8 @@ const PeerProfilePage = named(() => import('../pages/PeerProfilePage'), 'PeerPro
 const ProfileEditPage = named(() => import('../pages/ProfileEditPage'), 'ProfileEditPage');
 const VenturesPage = named(() => import('../pages/VenturesPage'), 'VenturesPage');
 const MembershipPage = named(() => import('../pages/MembershipPage'), 'MembershipPage');
+const PrivacyPage = named(() => import('../pages/PrivacyPage'), 'PrivacyPage');
+const TermsPage = named(() => import('../pages/TermsPage'), 'TermsPage');
 
 const RouteFallback: React.FC = () => (
   <div className="min-h-screen bg-paper flex items-center justify-center" role="status">
@@ -119,6 +121,10 @@ export const AppRoutes: React.FC = () => {
     <Suspense fallback={<RouteFallback />}>
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/terms-of-service" element={<Navigate to="/terms" replace />} />
       <Route
         path="/auth/login"
         element={

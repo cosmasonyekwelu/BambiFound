@@ -6,6 +6,13 @@ import { useLocation } from 'react-router-dom';
 const loadApi = () => import('../lib/api');
 
 const SESSION_HINT_KEY = 'bf_has_session';
+const PUBLIC_NO_AUTH_ROUTES = new Set([
+  '/',
+  '/privacy',
+  '/privacy-policy',
+  '/terms',
+  '/terms-of-service',
+]);
 
 const hasSessionHint = (): boolean => {
   try {
@@ -59,10 +66,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [hasChecked, setHasChecked] = useState<boolean>(false);
   const checkingRef = useRef<boolean>(false);
 
-  // On the public landing page ("/"), skip loading axios and hitting /auth/refresh
-  // for visitors who don't have a session hint. Any other route (/auth/*, /dashboard,
-  // /onboarding, etc.) always checks the refresh cookie immediately.
-  const shouldCheckAuth = !hasChecked && (location.pathname !== '/' || hasSessionHint());
+  // On public marketing/legal pages ("/", "/privacy", "/terms"), skip loading axios
+  // and hitting /auth/refresh for visitors without a session hint. Any other route
+  // (/auth/*, /dashboard, /onboarding, etc.) always checks the refresh cookie immediately.
+  const shouldCheckAuth =
+    !hasChecked && (!PUBLIC_NO_AUTH_ROUTES.has(location.pathname) || hasSessionHint());
 
   useEffect(() => {
     if (!shouldCheckAuth || checkingRef.current) return;
